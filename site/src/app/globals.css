@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/design/tokens.md (Tailwind v4 CSS-first config) */
+@theme {
+  --color-navy-950: #071a2b;
+  --color-navy-900: #0e3152;
+  --color-navy-800: #10283d;
+  --color-blue-300: #73b5ff;
+  --color-blue-500: #2583f7;
+  --color-blue-600: #1a6ad6;
+  --color-blue-700: #1557b0;
+  --color-blue-electric: #397eff;
+  --color-slate-50: #f4f7fa;
+  --color-muted-400: #8fa3b8;
+  --color-muted-600: #52677d;
+  --color-line: #dce5ef;
+  --color-line-dark: #1e3b57;
+  --color-success: #1f9d60;
+  --color-danger: #d93d3d;
+  --color-warning: #c98a12;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 1px 2px rgba(7, 26, 43, 0.06), 0 4px 16px rgba(7, 26, 43, 0.06);
+  --shadow-raised: 0 8px 32px rgba(7, 26, 43, 0.12);
+  --shadow-mockup: 0 24px 64px -12px rgba(7, 26, 43, 0.45), 0 0 0 1px rgba(115, 181, 255, 0.12);
+  --shadow-glow: 0 0 80px rgba(57, 126, 255, 0.35);
+
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root, [data-theme="light"] {
+  --bg: #ffffff; --bg-alt: #f4f7fa; --surface: #ffffff;
+  --ink: #071a2b; --ink-2: #52677d; --line: #dce5ef; --accent: #1a6ad6;
+}
+[data-theme="dark"] {
+  --bg: #071a2b; --bg-alt: #0e3152; --surface: #10283d;
+  --ink: #ffffff; --ink-2: #8fa3b8; --line: #1e3b57; --accent: #73b5ff;
+}
+
+body { background: var(--bg); color: var(--ink); }
+
+:focus-visible { outline: 2px solid #2583f7; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
