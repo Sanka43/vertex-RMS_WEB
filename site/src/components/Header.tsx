@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { brand } from "@/config/brand";
@@ -24,6 +25,41 @@ export default function Header() {
   const [mobile, setMobile] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const triggers = useRef<Partial<Record<PanelId, HTMLButtonElement | null>>>({});
+  const headerRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const darkHero = pathname === "/" || pathname.startsWith("/features/");
+  const transparent = darkHero && !scrolled && !open && !mobile;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const hover = (id: PanelId | null) => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpen(id), 150);
+  };
+  useEffect(() => () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); }, []);
+
+  // Focus trap while the mobile sheet is open.
+  useEffect(() => {
+    if (!mobile) return;
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !headerRef.current) return;
+      const els = Array.from(headerRef.current.querySelectorAll<HTMLElement>("a[href], button, summary"))
+        .filter((el) => el.offsetParent !== null);
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onTab);
+    return () => document.removeEventListener("keydown", onTab);
+  }, [mobile]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,6 +83,7 @@ export default function Header() {
   const trigger = (id: PanelId, label: string) => (
     <button
       ref={(el) => { triggers.current[id] = el; }}
+      onMouseEnter={() => hover(id)}
       type="button"
       aria-expanded={open === id}
       aria-controls={`panel-${id}`}
@@ -61,22 +98,22 @@ export default function Header() {
     `absolute left-0 right-0 top-full mt-2 rounded-lg border border-line bg-white p-6 shadow-raised ${open === id ? "" : "hidden"}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 text-navy-950 backdrop-blur">
+    <header ref={headerRef} className={`sticky top-0 z-50 border-b transition-colors duration-200 ${transparent ? "border-transparent bg-transparent text-white" : "border-line bg-white/95 text-navy-950 backdrop-blur"}`}>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8 lg:h-[72px]">
         <Link href="/" aria-label={`${brand.name} home`} className="text-lg font-bold tracking-tight">
           {brand.full}
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="relative hidden flex-1 justify-center lg:flex">
-          <ul className="flex items-center">
+        <nav ref={navRef} aria-label="Main" onMouseLeave={() => hover(null)} className="relative hidden flex-1 justify-center text-navy-950 lg:flex">
+          <ul className={`flex items-center ${transparent ? "text-white" : ""}`}>
             <li>{trigger("product", "Product")}</li>
             <li>{trigger("solutions", "Solutions")}</li>
-            <li><Link href="/pricing" className="inline-flex h-11 items-center px-3 text-sm font-medium hover:text-blue-600">Pricing</Link></li>
+            <li onMouseEnter={() => hover(null)}><Link href="/pricing" className="inline-flex h-11 items-center px-3 text-sm font-medium hover:text-blue-600">Pricing</Link></li>
             <li>{trigger("resources", "Resources")}</li>
             <li><Link href="/about" className="inline-flex h-11 items-center px-3 text-sm font-medium hover:text-blue-600">About</Link></li>
           </ul>
 
-          <div id="panel-product" className={`${panelCls("product")} w-[min(1100px,calc(100vw-64px))] -translate-x-1/2 left-1/2 right-auto`}>
+          <div id="panel-product" onMouseEnter={() => hover("product")} className={`${panelCls("product")} w-[min(1100px,calc(100vw-64px))] -translate-x-1/2 left-1/2 right-auto`}>
             <div className="grid grid-cols-[1fr_1fr_1fr_200px] gap-6">
               {featureGroups.map((g) => (
                 <div key={g.title}>
@@ -90,10 +127,10 @@ export default function Header() {
               </aside>
             </div>
           </div>
-          <div id="panel-solutions" className={`${panelCls("solutions")} mx-auto max-w-md`}>
+          <div id="panel-solutions" onMouseEnter={() => hover("solutions")} className={`${panelCls("solutions")} mx-auto max-w-md`}>
             <ul className="grid grid-cols-2 gap-1">{solutions.map((i) => <PanelLink key={i.href} item={i} onNavigate={close} />)}</ul>
           </div>
-          <div id="panel-resources" className={`${panelCls("resources")} mx-auto max-w-xs`}>
+          <div id="panel-resources" onMouseEnter={() => hover("resources")} className={`${panelCls("resources")} mx-auto max-w-xs`}>
             <ul>{resources.map((i) => <PanelLink key={i.href} item={i} onNavigate={close} />)}</ul>
           </div>
         </nav>
