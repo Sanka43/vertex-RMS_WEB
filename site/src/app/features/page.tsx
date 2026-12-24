@@ -13,7 +13,7 @@ export default function FeaturesIndex() {
     <>
       <Section theme="dark" hero>
         <Breadcrumbs dark crumbs={[{ name: "Home", path: "/" }, { name: "Features", path: "/features" }]} />
-        <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">All {brand.name} features</h1>
+        <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">All {brand.name} features</h1>
         <p className="mt-6 max-w-[64ch] text-lg text-muted-400">{brand.name} covers the whole restaurant in one app: {features.length} features across front of house, kitchen and stock, and the business side. Every feature is included on both Cloud and Self-hosted.</p>
       </Section>
       {featureGroupOrder.map((g, gi) => (

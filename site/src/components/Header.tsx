@@ -98,14 +98,14 @@ export default function Header() {
     `absolute left-0 right-0 top-full mt-2 rounded-lg border border-line bg-white p-6 shadow-raised ${open === id ? "" : "hidden"}`;
 
   return (
-    <header ref={headerRef} className={`sticky top-0 z-50 border-b transition-colors duration-200 ${transparent ? "border-transparent bg-transparent text-white" : "border-line bg-white/95 text-navy-950 backdrop-blur"}`}>
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8 lg:h-[72px]">
+    <header ref={headerRef} className={`sticky top-0 z-50 border-b transition-colors duration-200 ${transparent ? "border-transparent bg-transparent text-white" : "border-white/10 bg-[rgba(7,26,43,0.92)] text-white backdrop-blur"}`}>
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
         <Link href="/" aria-label={`${brand.name} home`} className="text-lg font-bold tracking-tight">
           {brand.full}
         </Link>
 
         <nav ref={navRef} aria-label="Main" onMouseLeave={() => hover(null)} className="relative hidden flex-1 justify-center text-navy-950 lg:flex">
-          <ul className={`flex items-center ${transparent ? "text-white" : ""}`}>
+          <ul className="flex items-center text-white">
             <li>{trigger("product", "Product")}</li>
             <li>{trigger("solutions", "Solutions")}</li>
             <li onMouseEnter={() => hover(null)}><Link href="/pricing" className="inline-flex h-11 items-center px-3 text-sm font-medium hover:text-blue-600">Pricing</Link></li>
@@ -145,7 +145,7 @@ export default function Header() {
         </button>
       </div>
 
-      <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 top-16 flex flex-col bg-white lg:hidden ${mobile ? "" : "hidden"}`}>
+      <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 top-[72px] flex flex-col bg-white lg:hidden ${mobile ? "" : "hidden"}`}>
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-4">
           <details className="border-b border-line py-2">
             <summary className="flex h-11 cursor-pointer items-center font-semibold">Product</summary>

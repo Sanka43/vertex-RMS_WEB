@@ -23,7 +23,7 @@ export default function DemoPage() {
   return (
     <Section>
       <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Book a demo", path: "/book-demo" }]} />
-      <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">Book a {brand.name} demo</h1>
+      <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">Book a {brand.name} demo</h1>
       <p className="mt-6 max-w-[64ch] text-lg text-muted-600">Tell us about your business and we will show you {brand.name} for your setup, on Cloud or Self-hosted.</p>
       <div className="mt-10 max-w-3xl"><LeadForm kind="demo" fields={fields} /></div>
     </Section>

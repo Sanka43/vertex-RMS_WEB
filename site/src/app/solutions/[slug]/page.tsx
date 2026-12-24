@@ -30,7 +30,7 @@ export default async function SolutionPage({ params }: Props) {
       <Section theme="dark" hero>
         <Breadcrumbs dark crumbs={[{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: s.name, path: `/solutions/${s.slug}` }]} />
         <Eyebrow>{s.name}</Eyebrow>
-        <h1 className="max-w-[24ch] text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">{s.h1}</h1>
+        <h1 className="max-w-[24ch] text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">{s.h1}</h1>
         <p className="mt-6 max-w-[64ch] text-lg text-muted-400">{s.summary}</p>
         <div className="mt-8 flex flex-wrap gap-3"><ButtonLink href="/book-demo">Book a Demo</ButtonLink><ButtonLink href="/pricing" variant="secondary">See pricing</ButtonLink></div>
       </Section>
@@ -44,7 +44,7 @@ export default async function SolutionPage({ params }: Props) {
         <H2>How {brand.name} helps</H2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {s.helps.map(([t, d]) => (
-            <div key={t} className="rounded-lg border border-line bg-white p-6 shadow-card"><h3 className="text-lg font-semibold">{t}</h3><p className="mt-2 text-muted-600">{d}</p></div>
+            <div key={t} className="rounded-lg border border-line bg-white p-6 shadow-card"><h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">{t}</h3><p className="mt-2 text-muted-600">{d}</p></div>
           ))}
         </div>
       </Section>

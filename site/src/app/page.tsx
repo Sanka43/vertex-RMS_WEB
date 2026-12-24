@@ -15,7 +15,7 @@ const faq = [
 export default function Home() {
   return (
     <>
-      <Section theme="dark" hero>
+      <Section theme="dark" hero home>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>Restaurant management system</Eyebrow>
@@ -39,7 +39,7 @@ export default function Home() {
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {highlight.map((s) => getFeature(s)!).map((f) => (
             <li key={f.slug} className="relative rounded-lg border border-line bg-white p-6 shadow-card">
-              <h3 className="text-lg font-semibold">{f.name}</h3>
+              <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">{f.name}</h3>
               <p className="mt-2 text-muted-600">{f.short}.</p>
               <Link href={`/features/${f.slug}`} className="mt-4 inline-block font-semibold text-blue-600 after:absolute after:inset-0 hover:underline">Explore {f.name}</Link>
             </li>
@@ -80,8 +80,8 @@ export default function Home() {
         <Eyebrow>Deployment</Eyebrow>
         <H2>Cloud or Self-hosted, same features</H2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-lg border border-line p-6"><h3 className="text-lg font-semibold">Cloud</h3><p className="mt-2 text-muted-600">We host and run it. Monthly or yearly plans with a free trial.</p></div>
-          <div className="rounded-lg border border-line p-6"><h3 className="text-lg font-semibold">Self-hosted</h3><p className="mt-2 text-muted-600">One-time licence. Our team sets up the hardware and installs it on your server, with 3 months of support.</p></div>
+          <div className="rounded-lg border border-line p-6"><h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">Cloud</h3><p className="mt-2 text-muted-600">We host and run it. Monthly or yearly plans with a free trial.</p></div>
+          <div className="rounded-lg border border-line p-6"><h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">Self-hosted</h3><p className="mt-2 text-muted-600">One-time licence. Our team sets up the hardware and installs it on your server, with 3 months of support.</p></div>
         </div>
         <p className="mt-6"><Link href="/deployment" className="font-semibold text-blue-600 hover:underline">Compare deployment options →</Link></p>
       </Section>

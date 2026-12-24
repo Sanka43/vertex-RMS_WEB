@@ -51,7 +51,7 @@ export default async function FeaturePage({ params }: Props) {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow>{f.group}</Eyebrow>
-            <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">{f.h1}</h1>
+            <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">{f.h1}</h1>
             <p className="mt-6 max-w-[60ch] text-lg text-muted-400">{f.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3"><ButtonLink href="/book-demo">Book a Demo</ButtonLink><ButtonLink href="/pricing" variant="secondary">See pricing</ButtonLink></div>
           </div>
@@ -65,7 +65,7 @@ export default async function FeaturePage({ params }: Props) {
           {f.benefits.map(([t, d], i) => (
             <div key={t} className="rounded-lg border border-line bg-white p-6 shadow-card">
               <span aria-hidden className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md bg-blue-600/10 font-bold text-blue-600">{i + 1}</span>
-              <h3 className="text-lg font-semibold">{t}</h3>
+              <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">{t}</h3>
               <p className="mt-2 text-muted-600">{d}</p>
             </div>
           ))}

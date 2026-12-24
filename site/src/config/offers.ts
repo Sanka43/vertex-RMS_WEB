@@ -15,6 +15,33 @@ const cloudPlans: CloudPlan[] = [
   { id: "enterprise", name: "Enterprise", price: { monthly: null, yearly: null }, cta: { label: "Talk to sales", href: "/contact" } },
 ];
 
+/** Cloud plan comparison rows. true = included; string = text value. Only facts already in this file; limits are TBD until Sanka confirms. */
+export type CompareCell = boolean | string;
+export const cloudComparison: { group: string; rows: { label: string; values: Record<string, CompareCell> }[] }[] = [
+  {
+    group: "Billing",
+    rows: [
+      { label: "Monthly or yearly billing", values: { starter: true, professional: true, business: true, enterprise: true } },
+      { label: "Free trial", values: { starter: true, professional: true, business: true, enterprise: "Contact us" } },
+    ],
+  },
+  {
+    group: "Hosting and support",
+    rows: [
+      { label: "Hosted and managed by us", values: { starter: true, professional: true, business: true, enterprise: true } },
+      { label: "Automatic backups", values: { starter: true, professional: true, business: true, enterprise: true } },
+      { label: "Email and phone support", values: { starter: true, professional: true, business: true, enterprise: true } },
+    ],
+  },
+  {
+    group: "Limits",
+    rows: [
+      { label: "Branches", values: { starter: "Contact us", professional: "Contact us", business: "Contact us", enterprise: "Contact us" } },
+      { label: "Users", values: { starter: "Contact us", professional: "Contact us", business: "Contact us", enterprise: "Contact us" } },
+    ],
+  },
+];
+
 export const offers = {
   deployment: { cloud: true, selfHosted: true },
   /** Cloud and Self-hosted are separate purchases; migration between them is not offered. */

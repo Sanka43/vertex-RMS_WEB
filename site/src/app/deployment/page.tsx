@@ -38,7 +38,7 @@ export default function DeploymentPage() {
     <>
       <Section theme="dark" hero>
         <Breadcrumbs dark crumbs={[{ name: "Home", path: "/" }, { name: "Deployment", path: "/deployment" }]} />
-        <h1 className="max-w-[20ch] text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">Cloud or Self-hosted: two ways to run DineOS</h1>
+        <h1 className="max-w-[20ch] text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">Cloud or Self-hosted: two ways to run DineOS</h1>
         <p className="mt-6 max-w-[64ch] text-lg text-muted-400">Cloud means we host and look after DineOS for a monthly or yearly fee, with a free trial. Self-hosted means DineOS runs on your own VPS under a one-time licence, installed by our team, with 3 months of support.</p>
       </Section>
 
@@ -59,12 +59,12 @@ export default function DeploymentPage() {
         <H2>Who each option suits</H2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-lg border border-line bg-white p-6 shadow-card">
-            <h3 className="text-xl font-semibold">Choose Cloud if…</h3>
+            <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">Choose Cloud if…</h3>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-600"><li>You want to start quickly without a server</li><li>You prefer a monthly or yearly fee</li><li>You want us to run hosting and backups</li></ul>
             <div className="mt-6"><ButtonLink href="/pricing">See Cloud plans</ButtonLink></div>
           </div>
           <div className="rounded-lg border border-line bg-white p-6 shadow-card">
-            <h3 className="text-xl font-semibold">Choose Self-hosted if…</h3>
+            <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">Choose Self-hosted if…</h3>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-600"><li>You want DineOS on your own server</li><li>You prefer a one-time payment</li><li>You want our team to set it up for you</li></ul>
             <div className="mt-6"><ButtonLink href={offers.selfHosted.cta.href} variant="secondary">{offers.selfHosted.cta.label}</ButtonLink></div>
           </div>

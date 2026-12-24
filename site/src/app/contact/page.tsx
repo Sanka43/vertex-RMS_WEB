@@ -20,7 +20,7 @@ export default function ContactPage() {
   return (
     <Section>
       <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
-      <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">Contact {brand.name}</h1>
+      <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">Contact {brand.name}</h1>
       <p className="mt-6 max-w-[64ch] text-lg text-muted-600">Ask about features, Cloud or Self-hosted, or pricing. To see the app, book a demo instead.</p>
       <div className="mt-10 grid gap-12 lg:grid-cols-[2fr_1fr]">
         <LeadForm kind="contact" fields={fields} />

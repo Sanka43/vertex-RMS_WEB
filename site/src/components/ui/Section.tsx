@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 type Theme = "light" | "alt" | "dark";
 const bg: Record<Theme, string> = { light: "bg-white", alt: "bg-slate-50", dark: "bg-navy-950 text-white" };
 
-export function Section({ theme = "light", hero = false, className = "", children, id }: { theme?: Theme; hero?: boolean; className?: string; children: ReactNode; id?: string }) {
-  // Hero sections slide under the transparent header (64px / 72px).
-  const heroCls = hero ? "-mt-16 pt-28 lg:-mt-[72px] lg:pt-36" : "py-16 lg:py-24";
+export function Section({ theme = "light", hero = false, className = "", children, id, home = false }: { theme?: Theme; hero?: boolean; home?: boolean; className?: string; children: ReactNode; id?: string }) {
+  // Hero sections slide under the transparent header (72px). Padding = spec (home 96, inner 64) + 72.
+  const heroCls = hero ? `-mt-[72px] ${home ? "pt-[168px]" : "pt-[136px]"}` : "py-16 lg:py-24";
   return (
     <section id={id} data-theme={theme === "dark" ? "dark" : "light"} className={`${bg[theme]} ${heroCls} ${hero ? "pb-16 lg:pb-24" : ""} ${className}`}>
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">{children}</div>
@@ -18,7 +18,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export function H2({ children }: { children: ReactNode }) {
-  return <h2 className="text-[28px] font-bold leading-tight tracking-[-0.02em] lg:text-[40px]">{children}</h2>;
+  return <h2 className="text-[28px] font-bold leading-[34px] tracking-[-0.015em] lg:text-[36px] lg:leading-[42px]">{children}</h2>;
 }
 
 export function Mockup({ label, tiles }: { label: string; tiles: string[] }) {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { offers, priceLabel } from "@/config/offers";
+import { Fragment } from "react";
+import { Check } from "lucide-react";
+import { cloudComparison, offers, priceLabel, type CompareCell } from "@/config/offers";
 import { Breadcrumbs, pageMeta } from "@/components/ui/Breadcrumbs";
 import { ButtonLink, CtaBand, FaqList, H2, Section } from "@/components/ui/Section";
 import { PricingSwitch } from "@/components/pricing/PricingSwitch";
@@ -31,7 +33,7 @@ function CloudPlans() {
           return (
             <li key={p.id} className={`relative flex flex-col rounded-lg border bg-white p-6 shadow-card ${popular ? "border-2 border-blue-600" : "border-line"}`}>
               {popular && <span className="absolute -top-3 left-6 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">Most popular</span>}
-              <h3 className="text-xl font-semibold">{p.name}</h3>
+              <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">{p.name}</h3>
               <p className="mt-1 text-muted-600">{audience[p.id]}</p>
               <p className="mt-6 text-2xl font-bold">
                 <span className="billing-monthly">{priceLabel(p.price.monthly)}</span>
@@ -56,7 +58,7 @@ function SelfHostedCard() {
   const s = offers.selfHosted;
   return (
     <div className="mx-auto max-w-[560px] rounded-lg border-2 border-blue-600 bg-white p-8 shadow-card">
-      <h3 className="text-xl font-semibold">Self-hosted licence</h3>
+      <h3 className="text-xl font-bold leading-7 lg:text-2xl lg:leading-8">Self-hosted licence</h3>
       <p className="mt-1 text-muted-600">DineOS on your own VPS, set up for you.</p>
       <p className="mt-6 text-2xl font-bold">{priceLabel(s.price)}</p>
       <ul className="mt-6 list-disc space-y-2 pl-5 text-muted-600">
@@ -67,18 +69,55 @@ function SelfHostedCard() {
   );
 }
 
+function CompareTable() {
+  const plans = offers.cloud.plans;
+  const cell = (v: CompareCell) =>
+    v === true ? <><Check size={18} aria-hidden className="mx-auto text-[var(--accent)]" /><span className="sr-only">Included</span></>
+    : v === false ? <span className="text-muted-600">Not included</span> : <span className="text-muted-600">{v}</span>;
+  return (
+    <div className="relative mt-8 overflow-x-auto rounded-lg border border-line shadow-card">
+      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+        <caption className="sr-only">Cloud plan comparison</caption>
+        <thead className="bg-slate-50">
+          <tr>
+            <th scope="col" className="sticky left-0 bg-slate-50 p-4 font-semibold">Feature</th>
+            {plans.map((p) => <th key={p.id} scope="col" className="p-4 text-center font-semibold">{p.name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {cloudComparison.map((g) => (
+            <Fragment key={g.group}>
+              <tr className="border-t border-line bg-slate-50/60"><th scope="colgroup" colSpan={plans.length + 1} className="p-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">{g.group}</th></tr>
+              {g.rows.map((r) => (
+                <tr key={r.label} className="border-t border-line">
+                  <th scope="row" className="sticky left-0 bg-white p-4 font-medium">{r.label}</th>
+                  {plans.map((p) => <td key={p.id} className="p-4 text-center">{cell(r.values[p.id] ?? false)}</td>)}
+                </tr>
+              ))}
+            </Fragment>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function PricingPage() {
   return (
     <>
       <Section>
         <div className="text-center">
           <div className="flex justify-center"><Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]} /></div>
-          <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">Pricing</h1>
+          <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">Pricing</h1>
           <p className="mx-auto mt-4 max-w-[60ch] text-lg text-muted-600">Choose Cloud with monthly or yearly billing and a free trial, or a one-time licence to run DineOS on your own server. Contact us for prices.</p>
         </div>
         <div className="mt-10">
           <PricingSwitch showSelf={offers.deployment.selfHosted} cloud={<CloudPlans />} selfHosted={<SelfHostedCard />} />
         </div>
+      </Section>
+      <Section>
+        <H2>Compare Cloud plans</H2>
+        <CompareTable />
       </Section>
       <Section theme="alt">
         <div className="mx-auto max-w-[800px]"><H2>Pricing questions</H2><FaqList items={faq} /></div>

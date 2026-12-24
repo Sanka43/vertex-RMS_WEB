@@ -13,7 +13,7 @@ export default function SolutionsPage() {
     <>
       <Section>
         <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }]} />
-        <h1 className="text-[36px] font-bold leading-[1.1] tracking-[-0.025em] lg:text-[52px]">{brand.name} for every kind of food business</h1>
+        <h1 className="text-[34px] font-bold leading-[40px] tracking-[-0.02em] lg:text-[48px] lg:leading-[54px]">{brand.name} for every kind of food business</h1>
         <p className="mt-6 max-w-[64ch] text-lg text-muted-600">{brand.name} is one restaurant management app. Each business type uses a different mix of its POS, tables, kitchen display and stock modules.</p>
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {solutions.map((s) => (
