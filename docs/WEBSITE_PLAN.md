@@ -21,6 +21,9 @@
 | 5 | Hosting: Vercel vs own VPS. | Bolt, Sanka |
 | 6 | Self-hosted delivery: **DECIDED (2026-12-24): our team does hardware setup and full installation on site.** Site says "we set it up for you"; no DIY bundle/download. Both offers (Cloud, Self-hosted) carry all features. | Sanka ✅ |
 | 7 | Market: **DECIDED (2026-12-24): country-neutral.** No country, currency or locale claims. | Sanka ✅ |
+| 8 | Pricing badge: **DECIDED (2026-12-24): show "Most popular" on the middle Cloud plan.** | Sanka ✅ |
+| 9 | Cloud hosting/backups/support: **Atlas default (2026-12-24), Sanka may change later:** hosted by us on managed cloud, no region named; we run automatic backups; support by email/phone on all plans, higher plans get priority. All values live in site config so they change in one place. | Atlas ✅ |
+| 10 | Switching Cloud and Self-hosted: **DECIDED (2026-12-24): not offered.** Site never promises migration between them. | Sanka ✅ |
 
 ## 3. Stack
 Next.js App Router · TypeScript strict · Tailwind · GSAP+ScrollTrigger and Motion · Lucide · React Hook Form + Zod · next/image, next/font (Inter). Lenis/Three.js only if justified. Content lives in `src/data/*.ts`.
