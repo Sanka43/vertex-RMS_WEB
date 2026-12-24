@@ -14,7 +14,7 @@
 ## 2. Decisions to confirm (blocking content, not build)
 | # | Question | Owner |
 |---|---|---|
-| 1 | Business model: bulletin says **one-time payment, installed on customer's VPS**; brief says "SaaS" + monthly/yearly toggle. Which one? Plan assumes one-time licence until confirmed; pricing toggle stays behind a flag. | Sanka |
+| 1 | Business model: **DECIDED (2026-12-24): both.** (a) Cloud/SaaS, monthly/yearly, free trial available. (b) Self-hosted on customer VPS, one-time licence incl. 3 months support; later updates are paid on request. Prices TBD by Sanka. | Sanka ✅ |
 | 2 | Which of the 18 feature modules exist in RMS today / in development / planned (brief §22). Atlas + Quill check against E:\RMS read-only. | Atlas, Quill |
 | 3 | Prices, branch/user limits, add-ons (placeholders until then). | Sanka |
 | 4 | Contact details, company info, logo files. | Sanka |
@@ -28,7 +28,7 @@ Colours: Navy #071A2B, Navy 2 #0E3152, Surface #10283D, Primary #2583F7, Electri
 Premium cinematic SaaS feel: dark/light alternating sections, realistic UI mockups (no stock photos), floating panels, restrained motion, `prefers-reduced-motion` respected.
 
 ## 5. Sitemap
-- **Main:** / · /about · /features · /solutions · /pricing · /contact · /book-demo
+- **Main:** / · /about · /features · /solutions · /pricing · /deployment · /contact · /book-demo
 - **Features (18):** restaurant-pos, order-management, table-management, kitchen-display, inventory-management, qr-ordering, multi-branch, employee-management, customer-management, loyalty-rewards, analytics, expense-management, delivery-management, self-service-kiosk, ai-analytics, offline-pos, accounting-integration, hotel-integration
 - **Solutions (6):** restaurants, cafes, hotels, food-chains, cloud-kitchens, fast-food
 - **Resources:** /blog, /blog/[slug], /help-center, /faqs, /documentation
@@ -39,12 +39,13 @@ Premium cinematic SaaS feel: dark/light alternating sections, realistic UI mocku
 
 ## 6. Navigation & homepage
 Header: logo "DineOS by Vertex"; Product, Solutions, Pricing, Resources, About; Login + Book a Demo. Sticky, transparent over hero then solid; keyboard dropdowns; mobile menu.
-Homepage sections: Hero (dashboard mockup) → Value prop → Feature overview → POS → Orders → KDS → QR ordering → Tables → Multi-branch → Inventory → Analytics → More capabilities → How it works (4 steps) → Solutions → Pricing preview → FAQ → Final CTA → Footer.
+Homepage sections: Hero (dashboard mockup) → Value prop → Feature overview → POS → Orders → KDS → QR ordering → Tables → Multi-branch → Inventory → Analytics → More capabilities → How it works (4 steps) → Solutions → Deployment options (Cloud / Self-hosted) → Pricing preview → FAQ → Final CTA → Footer.
 
 ## 7. Page templates
 - **Feature page:** own hero, own mockup, benefits, capabilities, workflow steps, large showcase, related features, FAQs, CTA. No copy-paste layouts.
 - **Solution page:** challenges, how DineOS helps, modules, benefits (no numbers), links, FAQs, CTA.
-- **Pricing:** Starter / Professional / Business / Enterprise, comparison table, add-ons, FAQ, placeholders only.
+- **Pricing:** top toggle Cloud | Self-hosted (config flag `deployment.cloud` / `deployment.selfHosted`). Cloud: monthly/yearly toggle, Starter / Professional / Business / Enterprise, "Start free trial" CTA. Self-hosted: one-time licence, "3 months support included", "updates after support: paid, on request". Comparison table, add-ons, FAQ. Prices "Contact for pricing" until Sanka supplies them.
+- **Deployment (/deployment):** Cloud vs Self-hosted comparison table (data location, setup, updates, backups, support, payment), who each suits, FAQ. Answer-first for GEO.
 - **Forms:** contact (name, email, phone, subject, message); demo (restaurant, contact person, email, phone, type, branches, date, message). Zod validation, honest "not sent yet" frontend state.
 - **Blog/help:** listing, detail with TOC; no fake authors or dates.
 
