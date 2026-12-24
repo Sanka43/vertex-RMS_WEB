@@ -7,6 +7,8 @@ import { ButtonLink, CtaBand, Eyebrow, FaqList, H2, Mockup, Section } from "@/co
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return features.map((f) => ({ slug: f.slug }));
 }

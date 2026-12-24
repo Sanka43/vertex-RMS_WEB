@@ -50,3 +50,7 @@ body { background: var(--bg); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Pricing billing toggle: both labels server-rendered, one shown. */
+[data-billing="monthly"] .billing-yearly,
+[data-billing="yearly"] .billing-monthly { display: none; }
