@@ -1,5 +1,7 @@
 # DineOS Feature Status Matrix (Phase 0)
 
+> **Decision 2026-12-24 (Sanka):** the site is built as if RMS is finalised; all features get full pages. This matrix is the pre-publish gate: re-verify each row against final RMS before launch.
+
 Draft for Sanka's approval. Sources (read-only, E:\RMS): `CLAUDE.md`, `HANDOFF.md` (2026-12-24, M10d end), `docs/feature-roadmap.md`, `docs/decisions.md`. Code was not opened; status comes from these docs.
 Rule: Planned = "coming soon" label or omit. No stats, prices or AI claims. Rows with Partial: claim only the shipped part.
 

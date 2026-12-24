@@ -15,7 +15,7 @@
 | # | Question | Owner |
 |---|---|---|
 | 1 | Business model: **DECIDED (2026-12-24): both.** (a) Cloud/SaaS, monthly/yearly, free trial available. (b) Self-hosted on customer VPS, one-time licence incl. 3 months support; later updates are paid on request. Prices TBD by Sanka. | Sanka ✅ |
-| 2 | Which of the 18 feature modules exist in RMS today / in development / planned (brief §22). Atlas + Quill check against E:\RMS read-only. | Atlas, Quill |
+| 2 | Feature scope: **DECIDED (2026-12-24): site launches only after RMS is finalised, so build as if every RMS feature is shipped.** All 18 feature pages are full, indexed pages (no "coming soon"); add pages for any other RMS roadmap feature (e.g. reservations/waitlist). `docs/FEATURE_STATUS.md` stays as the launch gate: before publish, every claim is re-checked against final RMS and anything not shipped is cut. | Sanka ✅ |
 | 3 | Prices, branch/user limits, add-ons (placeholders until then). | Sanka |
 | 4 | Contact details, company info, logo files. | Sanka |
 | 5 | Hosting: Vercel vs own VPS. | Bolt, Sanka |
@@ -67,7 +67,7 @@ Homepage sections: Hero (dashboard mockup) → Value prop → Feature overview �
 | 5 | Pricing, About, Contact, Demo, resources, account, legal | Pixel, Quill | All routes render |
 | 6 | Forms validation + (later) API endpoints | Forge | Zod + honest states |
 | 7 | SEO/GEO pass: metadata, schema, sitemap | Rank | Audit clean |
-| 8 | QA: a11y, responsive, links, reduced motion, Lighthouse | Vera | §20 checklist green |
+| 8 | QA: a11y, responsive, links, reduced motion, Lighthouse; claim check vs final RMS (FEATURE_STATUS) | Vera, Quill | §20 checklist green, every feature claim verified |
 | 9 | Deploy + README | Bolt | Live URL, README done |
 
 ## 10. Acceptance (brief §20)
