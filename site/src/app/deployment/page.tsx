@@ -11,7 +11,7 @@ const rows: [string, string, string][] = [
   ["Where it runs", offers.cloud.hosting, "Your own VPS"],
   ["Setup", "Sign up and start the free trial", offers.selfHosted.installation],
   ["Updates", "Included", offers.selfHosted.updates],
-  ["Backups", offers.cloud.backups, "Stored on your own server"],
+  ["Backups", offers.cloud.backups, "Managed by you, on your own server"],
   ["Support", offers.cloud.support, offers.selfHosted.support],
   ["Payment", "Monthly or yearly", offers.selfHosted.licence],
   ["Free trial", offers.cloud.freeTrial ? "Yes" : "No", "No"],
